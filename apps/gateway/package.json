@@ -63,7 +63,7 @@
     "reflect-metadata": "0.2.2",
     "robots-parser": "3.0.1",
     "rxjs": "7.8.2",
-    "unpdf": "1.8.1",
+    "unpdf": "2.2.3",
     "zod": "catalog:"
   },
   "devDependencies": {
