@@ -21,7 +21,7 @@ catalog:
   typescript: 6.0.3
   vitest: 5.0.2
   zod: 4.6.7
-  "@types/node": 24.19.0
+  "@types/node": 26.6.11
 
 # Security fixes for packages that come in through others, at their patched versions
 # (pnpm audit --prod, 2026-11-21). Drop an entry once the package that brings it in moves past it.
