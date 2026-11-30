@@ -13,13 +13,13 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/sitemap": "3.7.6",
     "@fontsource-variable/dm-sans": "5.3.0",
     "@fontsource/noto-nastaliq-urdu": "5.3.0",
     "@fontsource/noto-sans-arabic": "5.3.0",
     "@fontsource/noto-sans-devanagari": "5.3.0",
     "@hamnivo/brand": "workspace:*",
-    "astro": "7.3.5"
+    "astro": "7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.10",

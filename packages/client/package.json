@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@hamnivo/contracts": "workspace:*",
-    "eventsource-parser": "4.1.1"
+    "eventsource-parser": "4.1.3"
   },
   "devDependencies": {
     "@types/node": "catalog:",
