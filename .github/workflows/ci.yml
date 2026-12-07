@@ -69,7 +69,7 @@ jobs:
 
       # Only pull requests and pushes install, so only they cache: on a manual or weekly run the
       # pnpm store does not exist, and setup-node's post step fails the job when its path is missing.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && 'pnpm' || '' }}
@@ -139,7 +139,7 @@ jobs:
       # The pnpm version comes from packageManager in package.json.
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
