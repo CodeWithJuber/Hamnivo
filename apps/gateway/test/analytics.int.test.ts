@@ -141,7 +141,11 @@ async function seedConversations(visitorPrincipal: string) {
 }
 
 beforeAll(async () => {
-  slice = await startSlice({ env: { ANALYTICS_MIN_GROUP_SIZE: '3' } });
+  // Keep the September fixtures inside the 90-day reporting window and January outside it.
+  slice = await startSlice({
+    clock: () => new Date('2026-11-01T12:00:00Z'),
+    env: { ANALYTICS_MIN_GROUP_SIZE: '3' },
+  });
   shop = await connectedTenant(slice, 'stats');
   tenantId = fromPublicId('tenant', shop.tenantId);
   brand1 = fromPublicId('brand', shop.brand.id);
