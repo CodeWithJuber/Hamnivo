@@ -437,7 +437,7 @@ function BrandCard({
               variant="secondary"
               size="sm"
               onClick={() => setTesting(true)}
-              aria-label={t('setup.testChat.openLabel', { name: brand.name })}
+              aria-label={`${t('setup.testChat.open')}: ${brand.name}`}
               data-testid="test-chat"
             >
               <MessagesSquareIcon aria-hidden="true" />

@@ -46,7 +46,7 @@ export const billingAr: BillingTranslation = {
     manage: 'إدارة الفوترة',
     clientArea: 'فتح منطقة العملاء',
     upgrade: 'ترقية',
-    chooseLabel: 'الترقية إلى {{plan}}',
+    chooseLabel: 'ترقية إلى {{plan}}',
   },
   plans: {
     title: 'الخطط',

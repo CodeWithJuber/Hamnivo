@@ -170,8 +170,8 @@ describe('the AI keys page', () => {
       put(setupKeys.modelStatus, modelStatus()),
     );
     const labels = [...html.matchAll(/aria-label="([^"]+)"/g)].map((m) => m[1]);
-    expect(labels).toContain('Test the key of OpenAI production');
-    expect(labels).toContain('Replace the key of OpenAI production');
+    expect(labels).toContain('Test key: OpenAI production');
+    expect(labels).toContain('Replace key: OpenAI production');
     expect(labels).toContain('Disable OpenAI production');
     expect(labels.some((label) => label?.includes('Old key'))).toBe(false);
     expect(textOf(html)).toContain('Not tested yet');
@@ -323,7 +323,7 @@ describe('a brand’s card', () => {
     expect(widget?.attrs['aria-label']).toBe('Chat widget settings for Noor Books');
     expect(html).not.toContain('data-testid="appearance"');
     expect(html).not.toContain('data-testid="chat-settings"');
-    expect(labels).toContain('Try the chat of Noor Books');
+    expect(labels).toContain('Test chat: Noor Books');
     const summary = html.match(/data-testid="hours-summary"[^>]*>([\s\S]*?)<\/div>\s*<a/);
     expect(textOf(summary?.[1] ?? '')).toContain('Mon to Fri 09:00 to 17:00');
     expect(textOf(summary?.[1] ?? '')).toContain('Sat 10:00 to 14:00');

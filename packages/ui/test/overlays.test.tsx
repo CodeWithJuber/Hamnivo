@@ -16,6 +16,29 @@ import {
 import { Button } from '../src/components/button';
 import { UnsavedChangesDialog } from '../src/components/unsaved-changes-dialog';
 
+function Harness({ onSave, onDiscard }: { onSave: () => Promise<void>; onDiscard: () => void }) {
+  const [open, setOpen] = useState(true);
+  return (
+    <UnsavedChangesDialog
+      open={open}
+      title="Save changes?"
+      description="You have unsaved changes."
+      saveLabel="Save draft"
+      discardLabel="Discard"
+      stayLabel="Stay"
+      onSave={async () => {
+        await onSave();
+        setOpen(false);
+      }}
+      onDiscard={() => {
+        onDiscard();
+        setOpen(false);
+      }}
+      onStay={() => setOpen(false)}
+    />
+  );
+}
+
 describe('Dialog and menu (HNV-24-04)', () => {
   it('moves focus into the dialog, traps Tab, closes on Escape and returns focus to the trigger', async () => {
     const user = userEvent.setup();
@@ -53,29 +76,6 @@ describe('Dialog and menu (HNV-24-04)', () => {
 });
 
 describe('UnsavedChangesDialog (HNV-24-05)', () => {
-  function Harness({ onSave, onDiscard }: { onSave: () => Promise<void>; onDiscard: () => void }) {
-    const [open, setOpen] = useState(true);
-    return (
-      <UnsavedChangesDialog
-        open={open}
-        title="Save changes?"
-        description="You have unsaved changes."
-        saveLabel="Save draft"
-        discardLabel="Discard"
-        stayLabel="Stay"
-        onSave={async () => {
-          await onSave();
-          setOpen(false);
-        }}
-        onDiscard={() => {
-          onDiscard();
-          setOpen(false);
-        }}
-        onStay={() => setOpen(false)}
-      />
-    );
-  }
-
   it('offers Save, Discard and Stay, and Stay keeps the work', async () => {
     const onSave = vi.fn(async () => {});
     const onDiscard = vi.fn();
