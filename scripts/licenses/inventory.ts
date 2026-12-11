@@ -71,13 +71,24 @@ function classify(license: string): 'permissive' | 'weak-copyleft' | 'review' {
   return 'review';
 }
 
+function reviewedReason(entry: Entry): string | undefined {
+  if (
+    entry.name === 'argparse' &&
+    entry.license === 'PSF-2.0' &&
+    entry.versions.every((version) => version === '3.0.4')
+  ) {
+    return 'PSF-2.0 (LICENSE file); retain the license and copyright notice, document modifications';
+  }
+  return REVIEWED[entry.name];
+}
+
 const raw = execFileSync('pnpm', ['licenses', 'list', '--json'], { cwd: root, encoding: 'utf8' });
 const grouped = JSON.parse(raw) as Record<string, Entry[]>;
 const entries = Object.values(grouped)
   .flat()
   .sort((a, b) => a.name.localeCompare(b.name));
 
-const flagged = entries.filter((e) => classify(e.license) === 'review' && !REVIEWED[e.name]);
+const flagged = entries.filter((e) => classify(e.license) === 'review' && !reviewedReason(e));
 const lines = [
   '# Third-party license inventory',
   '',
@@ -88,7 +99,8 @@ const lines = [
   '| Package | Version(s) | License | Class |',
   '|---|---|---|---|',
   ...entries.map((e) => {
-    const cls = REVIEWED[e.name] ? `reviewed: ${REVIEWED[e.name]}` : classify(e.license);
+    const reason = reviewedReason(e);
+    const cls = reason ? `reviewed: ${reason}` : classify(e.license);
     return `| ${e.name} | ${e.versions.join(', ')} | ${e.license} | ${cls} |`;
   }),
   '',

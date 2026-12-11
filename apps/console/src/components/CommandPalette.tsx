@@ -111,22 +111,28 @@ export function CommandPalette() {
 
   return (
     <>
-      <Button
-        variant="secondary"
-        size="sm"
-        onClick={() => change(true)}
-        aria-label={t('palette.open')}
-        aria-haspopup="dialog"
-        aria-keyshortcuts="Meta+K Control+K"
-        data-testid="palette-button"
-        className="text-text-secondary"
-      >
-        <SearchIcon aria-hidden="true" />
-        <span className="hidden sm:inline">{t('palette.button')}</span>
-        <Kbd aria-hidden="true" className="hidden sm:inline-flex" dir="ltr">
+      <span className="relative inline-flex">
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => change(true)}
+          aria-label={t('palette.open')}
+          aria-haspopup="dialog"
+          aria-keyshortcuts="Meta+K Control+K"
+          data-testid="palette-button"
+          className="text-text-secondary sm:pe-14"
+        >
+          <SearchIcon aria-hidden="true" />
+          <span className="hidden sm:inline">{t('palette.open')}</span>
+        </Button>
+        <Kbd
+          aria-hidden="true"
+          className="pointer-events-none absolute end-2 top-1/2 hidden -translate-y-1/2 sm:inline-flex"
+          dir="ltr"
+        >
           {commandKey ? '⌘K' : 'Ctrl K'}
         </Kbd>
-      </Button>
+      </span>
 
       <Dialog open={open} onOpenChange={change}>
         <DialogContent

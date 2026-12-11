@@ -1,8 +1,4 @@
-import robotsModule from 'robots-parser';
-
-// The package is CommonJS (`module.exports = fn`), so Node hands the function over as the default
-// import; its typings describe an ES module with a `default` export instead.
-const robotsParser = robotsModule as unknown as typeof robotsModule.default;
+import robotsParser from 'robots-parser';
 
 /** How Hamnivo's website reader names itself: in robots.txt, and in every request it sends. */
 export const CRAWLER_TOKEN = 'HamnivoBot';

@@ -33,6 +33,20 @@ describe('Jev wire contract (E08)', () => {
     expect(Array.isArray(call?.body.questions)).toBe(false);
   });
 
+  it('sends an empty context for a request without state', async () => {
+    const { fetch, calls } = fakeJev({});
+    expect((await jevWith(fetch).decide({ ...request, state: null })).status).toBe('decided');
+    expect(calls[0]?.body.state).toEqual({});
+  });
+
+  it('keeps large decision requests readable by JSON transports', async () => {
+    const { fetch, calls } = fakeJev({});
+    const state = 'x'.repeat(2048);
+    expect((await jevWith(fetch).decide({ ...request, state })).status).toBe('decided');
+    expect(calls[0]?.body.state).toBe(state);
+    expect(calls[0]?.headers.has('content-encoding')).toBe(false);
+  });
+
   it('ignores the SDK environment fallbacks for endpoint, key, model and logging', async () => {
     vi.stubEnv('TYPESAFE_BASE_URL', 'https://gateway.invalid');
     vi.stubEnv('TYPESAFE_API_KEY', 'env-key');

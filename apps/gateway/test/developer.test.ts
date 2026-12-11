@@ -234,7 +234,8 @@ describe('API keys', () => {
     const stored = hasher.hash(secret);
     expect(stored.toString('utf8')).not.toContain(secret);
     expect(hasher.verify(secret, stored, 1)).toBe(true);
-    expect(hasher.verify(`${secret.slice(0, -1)}x`, stored, 1)).toBe(false);
+    const differentSecret = secret.slice(0, -1) + (secret.endsWith('x') ? 'y' : 'x');
+    expect(hasher.verify(differentSecret, stored, 1)).toBe(false);
     // Another deployment's key-encryption key gives another HMAC.
     expect(new ApiKeyHasher(ring()).verify(secret, stored, 1)).toBe(false);
     // After a KEK rotation the old version still verifies (and is rehashed on use).

@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID, type webcrypto } from 'node:crypto';
 import { fromPublicId, schema, withTenant } from '@hamnivo/db';
 import { actionCode } from '@hamnivo/domain/actions';
 import { and, eq } from 'drizzle-orm';
@@ -44,7 +44,7 @@ let rival: Shop;
 let tenantId: string;
 let address: { id: string };
 let credit: { id: string };
-let identityKey: { kid: string; privateKey: CryptoKey };
+let identityKey: { kid: string; privateKey: webcrypto.CryptoKey };
 
 const ADDRESS = 'demo_update_address';
 

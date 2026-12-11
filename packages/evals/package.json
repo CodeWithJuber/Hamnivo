@@ -13,7 +13,7 @@
   "dependencies": {
     "@hamnivo/adapters": "workspace:*",
     "@hamnivo/domain": "workspace:*",
-    "ai": "7.0.116"
+    "ai": "7.1.0"
   },
   "devDependencies": {
     "@types/node": "catalog:",

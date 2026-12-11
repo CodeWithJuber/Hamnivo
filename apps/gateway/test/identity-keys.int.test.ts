@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID, type webcrypto } from 'node:crypto';
 import { fromPublicId, schema, withTenant } from '@hamnivo/db';
 import { desc, eq } from 'drizzle-orm';
 import { exportJWK, generateKeyPair, type JWK, SignJWT } from 'jose';
@@ -165,7 +165,7 @@ describe('identity keys', () => {
       expect(created.status).toBe(201);
     }
     /** An assertion issued `ahead` seconds after this server's clock (the website's runs fast). */
-    const issuedAhead = (key: CryptoKey, kid: string, ahead: number) => {
+    const issuedAhead = (key: webcrypto.CryptoKey, kid: string, ahead: number) => {
       const iat = Math.floor(Date.now() / 1000) + ahead;
       return new SignJWT({ name: 'Fatima Noor' })
         .setProtectedHeader({ alg: 'ES256', kid })
@@ -176,7 +176,7 @@ describe('identity keys', () => {
         .setJti(randomUUID())
         .sign(key);
     };
-    const signedIn = async (key: CryptoKey, kid: string, ahead = 0) => {
+    const signedIn = async (key: webcrypto.CryptoKey, kid: string, ahead = 0) => {
       const visitor = new Visitor(slice.baseUrl, shop.brand.widgetId, shop.hostOrigin);
       await visitor.open();
       const session = await visitor.call('POST', '/v1/widget/identity', {
