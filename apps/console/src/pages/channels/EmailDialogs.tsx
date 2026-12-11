@@ -647,12 +647,11 @@ function ChangePassword({
           variant="secondary"
           size="sm"
           id={toggleId}
-          aria-label={t('channels.email.settings.changeLabel', { field: label })}
           data-testid={`${id}-change`}
           onClick={() => onOpenChange(true)}
         >
           <KeyRoundIcon aria-hidden="true" />
-          {t('channels.email.settings.change')}
+          {t('channels.email.settings.changeLabel', { field: label })}
         </Button>
       </div>
     );

@@ -693,7 +693,7 @@ export const ar: Translation = {
     keyEnding: 'ينتهي بـ {{hint}}',
     status: { active: 'نشط', disabled: 'معطّل' },
     disable: 'تعطيل',
-    disableLabel: 'عطّل {{label}}',
+    disableLabel: 'تعطيل {{label}}',
     disableTitle: 'تعطيل {{label}}؟',
     disableBody:
       'يتوقف الوكلاء الذين يستخدمونه عن الإجابة حتى تختار بيانات اعتماد أخرى. يُلغى المفتاح المخزَّن ولا يمكن استرجاعه.',
@@ -939,7 +939,7 @@ export const ar: Translation = {
       running: 'قيد التشغيل',
     },
     view: 'عرض',
-    viewLabel: 'اعرض التشغيل الذي بدأ {{time}}',
+    viewLabel: 'عرض التشغيل الذي بدأ {{time}}',
     loadMore: 'حمّل مزيدًا من عمليات التشغيل',
     shown: 'عمليات التشغيل المعروضة: {{total}}',
     empty: {
