@@ -442,7 +442,7 @@ describe('widget settings and the launcher (W02, W19)', () => {
     const launcher = await fetch(
       `${slice.baseUrl}/v1/widget/launcher?widgetId=${shop.brand.widgetId}&locale=ur`,
     );
-    expect((await launcher.json()).proactive).toEqual({
+    expect(((await launcher.json()) as Json).proactive).toEqual({
       enabled: true,
       maxPerDay: 2,
       dismissHours: 12,
@@ -481,7 +481,9 @@ describe('widget settings and the launcher (W02, W19)', () => {
     const silent = await fetch(
       `${slice.baseUrl}/v1/widget/launcher?widgetId=${shop.brand.widgetId}`,
     );
-    expect((await silent.json()).proactive.rules.map((r: Json) => r.id)).toEqual([pricing.body.id]);
+    expect(((await silent.json()) as Json).proactive.rules.map((r: Json) => r.id)).toEqual([
+      pricing.body.id,
+    ]);
     const audit = await withTenant(slice.app, { tenantId }, (tx) =>
       tx
         .select({ data: schema.auditEvents.data })
@@ -742,7 +744,7 @@ describe('files (W09)', () => {
       { headers: { authorization: `Bearer ${visitor.accessToken}` } },
     );
     expect(blocked.status).toBe(422);
-    expect((await blocked.json()).reason).toBe('malware_detected');
+    expect(await blocked.json()).toMatchObject({ reason: 'malware_detected' });
     // The private note's file has an id like any other, which the customer cannot use.
     const { messages, control: row } = await authority(slice, shop, conversationId);
     const note = messages.find((m) => m.private && m.attachments.length > 0);

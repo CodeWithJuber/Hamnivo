@@ -193,6 +193,7 @@ export function renderMarkdown(text: string, options: MarkdownOptions = {}): str
     ADD_URI_SAFE_ATTR: ['align'],
     RETURN_DOM_FRAGMENT: true,
   });
+  if (fragment === null) return '';
   lowerHeadings(fragment);
   // Before identifiers are isolated: that would take the number out of its brackets.
   linkSources(fragment, sources, labels.source);

@@ -77,6 +77,7 @@ export function createJevDecisionProvider(options: JevDecisionProviderOptions): 
     baseURL: options.baseURL ?? JEV_BASE_URL,
     defaultModel: model,
     logLevel: 'off',
+    compression: false,
     logger: SILENT,
     retry: { maxRetries: 0 },
     timeout: defaultDeadline,
@@ -120,7 +121,7 @@ export function createJevDecisionProvider(options: JevDecisionProviderOptions): 
       let outcome: JevOutcome<DecisionAnswers<Q>>;
       try {
         const call = client.systemOne(
-          { state: request.state, questions: toJevQuestions(request.questions), model },
+          { state: request.state ?? {}, questions: toJevQuestions(request.questions), model },
           {
             signal,
             timeout: Math.max(1, deadlineMs - (clock() - started)),
