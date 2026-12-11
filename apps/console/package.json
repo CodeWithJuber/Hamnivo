@@ -25,7 +25,7 @@
     "@tanstack/react-router": "1.170.39",
     "@tanstack/react-table": "9.2.4",
     "better-auth": "1.7.26",
-    "i18next": "26.4.2",
+    "i18next": "27.2.11",
     "lucide-react": "1.48.0",
     "radix-ui": "1.6.7",
     "react": "19.3.0",
