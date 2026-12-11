@@ -283,7 +283,7 @@ export const ur: Translation = {
   shell: {
     aiStopped: 'AI رکا ہوا ہے',
     stopAi: 'AI روکیں',
-    stopAiLabel: 'AI کے جوابات روکیں',
+    stopAiLabel: 'AI روکیں',
     killBanner: {
       title: 'AI کے جوابات رکے ہوئے ہیں',
       people: 'لوگ بات چیت جاری رکھتے ہیں۔ نئے پیغامات آپ کی ٹیم کو جاتے ہیں۔',

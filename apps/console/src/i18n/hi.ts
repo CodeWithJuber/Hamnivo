@@ -277,7 +277,7 @@ export const hi: Translation = {
   shell: {
     aiStopped: 'AI रुका हुआ है',
     stopAi: 'AI रोकें',
-    stopAiLabel: 'AI के जवाब रोकें',
+    stopAiLabel: 'AI रोकें',
     killBanner: {
       title: 'AI के जवाब रुके हुए हैं',
       people: 'लोग बातचीत जारी रखते हैं। नए संदेश आपकी टीम के पास जाते हैं।',
