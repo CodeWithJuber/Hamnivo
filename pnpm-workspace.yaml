@@ -26,6 +26,7 @@ catalog:
 # Security fixes for packages that come in through others, at their patched versions
 # (pnpm audit --prod, 2026-11-21). Drop an entry once the package that brings it in moves past it.
 overrides:
+  "@nestjs/platform-fastify@12.1.0>fastify": 5.12.6
   "seroval@<1.6.8": 1.6.12
   "undici@>=7.0.0 <7.30.1": 7.30.2
   "undici@>=8.0.0 <8.12.2": 8.13.1
