@@ -558,7 +558,7 @@ Packages: 1127. Needing review: 0.
 | dom-serializer | 2.0.0, 3.1.1 | MIT | permissive |
 | domelementtype | 2.3.0, 3.0.0 | BSD-2-Clause | permissive |
 | domhandler | 5.0.3, 6.0.1 | BSD-2-Clause | permissive |
-| dompurify | 3.4.16 | (MPL-2.0 OR Apache-2.0) | permissive |
+| dompurify | 3.5.0 | (MPL-2.0 OR Apache-2.0) | permissive |
 | domutils | 3.2.2, 4.0.2 | BSD-2-Clause | permissive |
 | drizzle-kit | 0.31.11 | MIT | permissive |
 | drizzle-orm | 0.45.3 | Apache-2.0 | permissive |
