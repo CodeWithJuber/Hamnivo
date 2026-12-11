@@ -246,7 +246,7 @@ function ToolTable({
                     variant="secondary"
                     size="sm"
                     onClick={() => onOpen(tool.id)}
-                    aria-label={t('tools.list.open', { tool: tool.title })}
+                    aria-label={`${t('tools.list.columns.details')}: ${tool.title}`}
                     data-testid="open-tool"
                   >
                     {t('tools.list.columns.details')}

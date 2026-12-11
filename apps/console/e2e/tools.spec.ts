@@ -170,7 +170,7 @@ test('HNV-11-03 HNV-11-04 HNV-11-05 · grant a tool, see the draft against the p
 
   // HNV-11-04: replay against the draft and the published version (test only, nothing sent).
   const suite = room.locator('[data-suite="Release checks"]');
-  await suite.getByRole('button', { name: 'Run Release checks on this draft' }).click();
+  await suite.getByRole('button', { name: 'Run on this draft: Release checks' }).click();
   const results = suite.getByTestId('simulation-results');
   await expect(results).toHaveAttribute('data-status', 'passed', { timeout: 30_000 });
   await expect(results).toContainText('Test only: nothing was sent');

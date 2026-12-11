@@ -180,7 +180,7 @@ function BlockRow({
                 to="/inbox/$conversationId"
                 params={{ conversationId: block.conversationId }}
                 search={{}}
-                aria-label={t('inbox.blocking.page.openChatFor', { name: nameOf(block) })}
+                aria-label={`${t('inbox.blocking.page.openChat')}: ${nameOf(block)}`}
               >
                 {t('inbox.blocking.page.openChat')}
               </Link>

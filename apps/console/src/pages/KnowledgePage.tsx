@@ -438,7 +438,7 @@ function SourceList({
                 size="sm"
                 className="self-start"
                 onClick={() => onEdit(source)}
-                aria-label={t('knowledge.sources.settings', { name: source.name })}
+                aria-label={`${t('knowledge.sourceForm.editTitle')}: ${source.name}`}
               >
                 <Settings2Icon aria-hidden="true" />
                 {t('knowledge.sourceForm.editTitle')}

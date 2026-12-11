@@ -180,7 +180,7 @@ export function ModelsPage() {
                             variant="secondary"
                             size="sm"
                             onClick={() => setTesting(connection)}
-                            aria-label={t('setup.models.testLabel', { label: connection.label })}
+                            aria-label={`${t('setup.models.test')}: ${connection.label}`}
                           >
                             {t('setup.models.test')}
                           </Button>
@@ -188,9 +188,7 @@ export function ModelsPage() {
                             variant="secondary"
                             size="sm"
                             onClick={() => setReplacing(connection)}
-                            aria-label={t('setup.models.replace.label', {
-                              label: connection.label,
-                            })}
+                            aria-label={`${t('setup.models.replace.action')}: ${connection.label}`}
                           >
                             {t('setup.models.replace.action')}
                           </Button>

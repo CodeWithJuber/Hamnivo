@@ -145,7 +145,7 @@ function DomainCard({
         <Button
           size="sm"
           variant="destructive"
-          aria-label={t('access.security.sso.removeDomainLabel', { domain: domain.domain })}
+          aria-label={`${t('access.security.sso.removeDomain')}: ${domain.domain}`}
           onClick={() => setRemoving(true)}
         >
           {t('access.security.sso.removeDomain')}
