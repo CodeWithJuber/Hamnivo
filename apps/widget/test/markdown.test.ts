@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
+import DOMPurify from 'dompurify';
+import { describe, expect, it, vi } from 'vitest';
 import { renderMarkdown } from '../src/markdown.js';
 
 const dom = (text: string, options?: Parameters<typeof renderMarkdown>[1]) => {
@@ -9,6 +10,18 @@ const dom = (text: string, options?: Parameters<typeof renderMarkdown>[1]) => {
 };
 
 describe('markdown in answers (W08)', () => {
+  it('renders nothing when the sanitizer cannot supply a fragment', () => {
+    const fragmentSanitizer: {
+      sanitize(html: string, options: { RETURN_DOM_FRAGMENT: true }): DocumentFragment | null;
+    } = DOMPurify;
+    const sanitize = vi.spyOn(fragmentSanitizer, 'sanitize').mockReturnValueOnce(null);
+    try {
+      expect(renderMarkdown('**example**', { cache: false })).toBe('');
+    } finally {
+      sanitize.mockRestore();
+    }
+  });
+
   it('keeps what an answer may hold and drops what could run or load', () => {
     const root = dom(
       [

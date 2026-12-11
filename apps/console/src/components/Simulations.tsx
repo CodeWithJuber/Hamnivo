@@ -343,7 +343,7 @@ function SuiteItem({
                 // Shown below.
               }
             }}
-            aria-label={t('tools.sims.runLabel', { name: suite.name })}
+            aria-label={`${t('tools.sims.run')}: ${suite.name}`}
             data-testid="run-suite"
           >
             <PlayIcon className="rtl:-scale-x-100" aria-hidden="true" />

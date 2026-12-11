@@ -84,7 +84,7 @@ function settledStream(
   const unknown = { inputTokens: null, outputTokens: null };
   return new ReadableStream<StreamPart>({
     async pull(controller) {
-      let next: ReadableStreamReadResult<StreamPart>;
+      let next: Awaited<ReturnType<typeof reader.read>>;
       try {
         next = await reader.read();
       } catch (error) {

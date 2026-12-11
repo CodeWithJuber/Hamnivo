@@ -13,21 +13,21 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/sitemap": "3.7.7",
     "@fontsource-variable/dm-sans": "5.3.0",
     "@fontsource/noto-nastaliq-urdu": "5.3.0",
     "@fontsource/noto-sans-arabic": "5.3.0",
     "@fontsource/noto-sans-devanagari": "5.3.0",
     "@hamnivo/brand": "workspace:*",
-    "astro": "7.4.7"
+    "astro": "7.4.14"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
-    "@axe-core/playwright": "4.13.0",
-    "@playwright/test": "1.63.0",
-    "@tailwindcss/vite": "4.3.3",
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
     "@types/node": "catalog:",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "typescript": "catalog:"
   }
 }

@@ -1,3 +1,4 @@
+import { TextDecoder } from 'node:util';
 import { brotliDecompressSync, gunzipSync, inflateSync } from 'node:zlib';
 
 /** A response body that cannot be read as it is: too large once unpacked, or not unpackable. */

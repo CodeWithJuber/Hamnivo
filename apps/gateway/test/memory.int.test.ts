@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID, type webcrypto } from 'node:crypto';
 import type { LanguageModelV4, LanguageModelV4Prompt } from '@ai-sdk/provider';
 import { createMockModel } from '@hamnivo/adapters/models';
 import { MEMORY_NOTICE_VERSION } from '@hamnivo/contracts';
@@ -70,7 +70,7 @@ const models = memoryModel();
 let slice: Slice;
 let shop: Awaited<ReturnType<typeof connectedTenant>>;
 let tenantId: string;
-let identityKey: { kid: string; privateKey: CryptoKey };
+let identityKey: { kid: string; privateKey: webcrypto.CryptoKey };
 
 /** Conversation authorities keep whole seconds; some checks need the next one to begin. */
 const nextSecond = () => new Promise((resolve) => setTimeout(resolve, 1020 - (Date.now() % 1000)));

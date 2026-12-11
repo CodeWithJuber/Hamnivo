@@ -28,16 +28,13 @@ async function load() {
   return loader;
 }
 
+function Probe() {
+  const chat = lib.useHamnivo();
+  return createElement('p', null, `${chat.loaded}/${chat.isOpen}/${chat.unread}/${chat.verified}`);
+}
+
 describe('useHamnivo', () => {
   it('is a page without the chat on the server, and before the chat loads', () => {
-    function Probe() {
-      const chat = lib.useHamnivo();
-      return createElement(
-        'p',
-        null,
-        `${chat.loaded}/${chat.isOpen}/${chat.unread}/${chat.verified}`,
-      );
-    }
     expect(renderToString(createElement(Probe))).toContain('false/false/0/false');
     const { result } = renderHook(() => lib.useHamnivo());
     expect(result.current).toMatchObject({

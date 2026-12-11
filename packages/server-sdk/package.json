@@ -20,12 +20,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "jose": "6.2.12"
+    "jose": "6.2.19"
   },
   "devDependencies": {
     "@hamnivo/contracts": "workspace:*",
     "@types/node": "catalog:",
-    "tsdown": "0.23.0",
+    "tsdown": "0.23.8",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

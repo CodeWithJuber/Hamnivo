@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID, type webcrypto } from 'node:crypto';
 import { createServer, type Server } from 'node:http';
 import type { EgressPolicy } from '@hamnivo/adapters/net';
 import { fromPublicId, schema, withTenant } from '@hamnivo/db';
@@ -146,7 +146,7 @@ function startFakeStores() {
 let slice: Slice;
 let shop: Awaited<ReturnType<typeof connectedTenant>>;
 let tenantId: string;
-let identityKey: { kid: string; privateKey: CryptoKey };
+let identityKey: { kid: string; privateKey: webcrypto.CryptoKey };
 
 beforeAll(async () => {
   await startFakeStores();

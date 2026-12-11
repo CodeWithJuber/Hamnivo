@@ -115,9 +115,10 @@ test('H20 · block a visitor from a chat for 24 hours and close it, see them on 
   await expect(row).toContainText(nameOf(block));
   await expect(row).toContainText('Abusive messages to the team');
   await expect(row).toContainText('Sara Staff');
-  await expect(
-    row.getByRole('link', { name: `Open the chat with ${nameOf(block)}` }),
-  ).toHaveAttribute('href', `/inbox/${id}`);
+  await expect(row.getByRole('link', { name: `Open chat: ${nameOf(block)}` })).toHaveAttribute(
+    'href',
+    `/inbox/${id}`,
+  );
   violations.push(...(await audit(page, 'blocked (en)')));
 
   // Right to left: the same page in Arabic, on a phone too.

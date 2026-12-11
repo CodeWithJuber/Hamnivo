@@ -19,20 +19,21 @@ ignoredBuiltDependencies:
 
 catalog:
   typescript: 6.0.3
-  vitest: 5.0.2
+  vitest: 5.1.2
   zod: 4.6.7
-  "@types/node": 24.19.0
+  "@types/node": 26.6.11
 
 # Security fixes for packages that come in through others, at their patched versions
 # (pnpm audit --prod, 2026-11-21). Drop an entry once the package that brings it in moves past it.
 overrides:
-  "seroval@<1.6.8": 1.6.12
+  "seroval@<1.6.8": 1.8.1
   "undici@>=7.0.0 <7.30.1": 7.30.2
   "undici@>=8.0.0 <8.12.2": 8.13.1
   "zod@>=4.0.0 <4.6.6": 4.6.7
   "sharp@<0.35.5": 0.35.5
   "body-parser@>=2.0.0 <2.4.0": 2.4.0
   "source-map-js@>=1.0.0 <1.2.2": 1.2.4
+  "ws@>=8.0.0 <8.23.0": 8.23.0
 
 # openapi-typescript 7.13 (latest) still declares TypeScript 5; its generator runs unchanged on
 # TypeScript 6 and `pnpm --filter @hamnivo/chatwoot test` fails if the output drifts.
