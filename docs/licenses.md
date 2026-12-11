@@ -375,7 +375,7 @@ Packages: 1127. Needing review: 0.
 | @types/mdx | 2.0.14 | MIT | permissive |
 | @types/ms | 2.1.0 | MIT | permissive |
 | @types/nlcst | 2.0.3 | MIT | permissive |
-| @types/node | 24.19.0 | MIT | permissive |
+| @types/node | 24.19.0, 26.6.11 | MIT | permissive |
 | @types/nodemailer | 8.0.2 | MIT | permissive |
 | @types/oidc-provider | 9.12.1 | MIT | permissive |
 | @types/pg | 8.23.1 | MIT | permissive |
@@ -1040,7 +1040,7 @@ Packages: 1127. Needing review: 0.
 | uncrypto | 0.1.3 | MIT | permissive |
 | underscore | 1.13.8 | MIT | permissive |
 | undici | 7.30.2, 8.13.1 | MIT | permissive |
-| undici-types | 7.24.6 | MIT | permissive |
+| undici-types | 7.24.6, 8.9.0 | MIT | permissive |
 | unified | 11.0.5 | MIT | permissive |
 | unifont | 0.7.5 | MIT | permissive |
 | unist-util-find-after | 5.0.0 | MIT | permissive |

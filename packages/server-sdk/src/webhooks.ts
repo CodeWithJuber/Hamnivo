@@ -121,7 +121,7 @@ function header(headers: WebhookHeaders, name: string): string | null {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
-function base64Bytes(value: string): Uint8Array | null {
+function base64Bytes(value: string): Uint8Array<ArrayBuffer> | null {
   try {
     const binary = atob(value);
     const bytes = new Uint8Array(binary.length);
@@ -146,7 +146,11 @@ async function hmacKey(secret: string): Promise<HmacKey> {
   ]);
 }
 
-function signedContent(id: string, timestamp: string, body: string | Uint8Array): Uint8Array {
+function signedContent(
+  id: string,
+  timestamp: string,
+  body: string | Uint8Array,
+): Uint8Array<ArrayBuffer> {
   const head = encoder.encode(`${id}.${timestamp}.`);
   const bytes = typeof body === 'string' ? encoder.encode(body) : body;
   const content = new Uint8Array(head.length + bytes.length);
