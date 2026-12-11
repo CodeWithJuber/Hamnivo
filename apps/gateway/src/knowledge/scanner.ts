@@ -43,7 +43,9 @@ export class ClamdScanner implements Scanner {
         unavailable();
       });
       socket.on('error', unavailable);
-      socket.on('data', (data) => replies.push(data));
+      socket.on('data', (data) =>
+        replies.push(typeof data === 'string' ? Buffer.from(data) : data),
+      );
       socket.on('end', () => {
         const reply = Buffer.concat(replies).toString('utf8').replace(/\0/g, '').trim();
         if (/: OK$/.test(reply)) resolve({ clean: true, engine: 'clamav' });

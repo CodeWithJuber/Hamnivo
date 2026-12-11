@@ -85,7 +85,7 @@ describe('scanning', () => {
     const server = createServer((socket) => {
       let data = Buffer.alloc(0);
       socket.on('data', (chunk) => {
-        data = Buffer.concat([data, chunk]);
+        data = Buffer.concat([data, typeof chunk === 'string' ? Buffer.from(chunk) : chunk]);
         // The stream ends with a zero-length chunk.
         if (data.length >= 4 && data.subarray(-4).readUInt32BE(0) === 0) {
           socket.end(
