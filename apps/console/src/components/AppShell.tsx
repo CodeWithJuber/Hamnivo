@@ -147,7 +147,7 @@ function WorkspaceSwitcher({ onNavigate }: { onNavigate?: () => void }) {
       to="/tenants"
       onClick={onNavigate}
       className="flex min-h-11 items-center gap-3 rounded-md border border-border bg-surface px-3 py-2 text-start hover:bg-surface-sunken"
-      aria-label={`${t('nav.workspace')} ${tenant.name}: ${t('nav.switchWorkspace')}`}
+      aria-description={t('nav.switchWorkspace')}
     >
       <BuildingIcon className="size-[18px] shrink-0 text-text-muted" aria-hidden="true" />
       <span className="flex min-w-0 flex-col">

@@ -89,7 +89,7 @@ test('HNV-11-03 · add a tool, see what it can do and choose who approves, by ke
   await expect(row).toContainText('Customer approves');
 
   // Open the inspector by keyboard; the permission reads in words, with an icon.
-  const opener = row.getByRole('button', { name: 'Open Change delivery address' });
+  const opener = row.getByRole('button', { name: 'Details: Change delivery address' });
   await tabTo(page, opener);
   await page.keyboard.press('Enter');
   const sheet = page.getByTestId('tool-sheet');
