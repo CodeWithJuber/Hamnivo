@@ -21,7 +21,7 @@
     "@hamnivo/domain": "workspace:*",
     "@hamnivo/ui": "workspace:*",
     "@sentry/browser": "11.11.0",
-    "dompurify": "3.4.16",
+    "dompurify": "3.5.0",
     "i18next": "26.4.2",
     "lucide-react": "1.48.0",
     "marked": "18.0.14",
