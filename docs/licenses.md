@@ -1097,7 +1097,7 @@ Packages: 1117. Needing review: 0.
 | why-is-node-running | 3.2.1 | MIT | permissive |
 | wrap-ansi | 7.0.0, 9.0.2 | MIT | permissive |
 | wrappy | 1.0.2 | ISC | permissive |
-| ws | 8.22.0 | MIT | permissive |
+| ws | 8.23.0 | MIT | permissive |
 | wsl-utils | 0.1.0 | MIT | permissive |
 | xml | 1.0.1 | MIT | permissive |
 | xml-crypto | 6.4.0 | MIT | permissive |

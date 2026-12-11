@@ -33,6 +33,7 @@ overrides:
   "sharp@<0.35.5": 0.35.5
   "body-parser@>=2.0.0 <2.4.0": 2.4.0
   "source-map-js@>=1.0.0 <1.2.2": 1.2.4
+  "ws@>=8.0.0 <8.23.0": 8.23.0
 
 # openapi-typescript 7.13 (latest) still declares TypeScript 5; its generator runs unchanged on
 # TypeScript 6 and `pnpm --filter @hamnivo/chatwoot test` fails if the output drifts.
