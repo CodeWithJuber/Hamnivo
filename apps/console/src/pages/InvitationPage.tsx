@@ -101,9 +101,11 @@ export function InvitationPage() {
         ) : (
           <ActionError error={error} />
         )}
-        <Button busy={busy} onClick={() => void accept()} data-testid="accept-invitation">
-          {t('access.invitation.accept')}
-        </Button>
+        {invalid ? null : (
+          <Button busy={busy} onClick={() => void accept()} data-testid="accept-invitation">
+            {t('access.invitation.accept')}
+          </Button>
+        )}
         <Button
           variant="link"
           className="h-auto self-start p-0"

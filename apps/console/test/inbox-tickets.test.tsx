@@ -373,3 +373,19 @@ describe('making a conversation a ticket', () => {
     expect(gateway.writes().filter((call) => call.path.endsWith('/ticket'))).toEqual([]);
   });
 });
+
+describe('conversation layout (#21)', () => {
+  it('bounds the pane height so the reply box stays visible without page scroll', async () => {
+    const { mount } = pane(detail());
+    await mount();
+    const paneEl = await screen.findByTestId('conversation-pane');
+    // Height is bounded at every width (not only lg), and the timeline scrolls internally,
+    // so the composer below it cannot be pushed below the fold by a long chat.
+    expect(paneEl.className).toContain('h-full');
+    expect(paneEl.className).not.toContain('lg:h-full');
+    const timeline = screen.getByTestId('timeline');
+    expect(timeline.firstElementChild?.className).toContain('overflow-y-auto');
+    expect(timeline.firstElementChild?.className).not.toContain('lg:overflow-y-auto');
+    expect(await screen.findByTestId('composer-public')).toBeTruthy();
+  });
+});

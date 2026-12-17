@@ -2190,7 +2190,7 @@ export const en = {
       accepted: 'You joined {{name}}.',
       missing: 'This link has no invitation in it. Open the link from your email again.',
       invalid:
-        'This invitation is no longer valid. It may have expired, been used, or been sent to another address. Ask for a new one.',
+        'This invitation link has expired or has already been used. It may also have been sent to another address. Ask for a new one.',
       unverified: 'Confirm your email address first. We sent you a link when you signed up.',
       otherAccount: 'Sign in with another account',
     },
