@@ -385,7 +385,7 @@ export function Timeline({
       className="flex min-h-0 flex-1 flex-col"
       data-testid="timeline"
     >
-      <div ref={scroller} onScroll={onScroll} className="min-h-0 flex-1 py-4 lg:overflow-y-auto">
+      <div ref={scroller} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto py-4">
         {query.hasNextPage ? (
           <div className="flex justify-center pb-3">
             <Button

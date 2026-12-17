@@ -1189,7 +1189,7 @@ export function ConversationPane() {
     // biome-ignore lint/a11y/noStaticElementInteractions: Escape anywhere in the pane returns to the queue
     <div
       ref={paneRef}
-      className="flex min-w-0 flex-1 lg:h-full"
+      className="flex h-full min-h-0 min-w-0 flex-1"
       onKeyDown={onKeyDown}
       data-testid="conversation-pane"
       data-owner-mode={data.ownerMode}
@@ -1197,7 +1197,7 @@ export function ConversationPane() {
     >
       <section
         aria-labelledby="page-title"
-        className="flex min-w-0 flex-1 flex-col bg-bg lg:h-full lg:overflow-hidden"
+        className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-bg"
       >
         <Header
           detail={data}

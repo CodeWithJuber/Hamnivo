@@ -799,7 +799,7 @@ function QueuePane({ open, selectedId }: { open: boolean; selectedId: string | u
         />
       ) : null}
 
-      <div className="min-h-0 flex-1 lg:overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto">
         <OffersSection />
         <UrgentSection />
         {search.q ? (
@@ -952,7 +952,7 @@ export function InboxPage() {
   const open = Boolean(params.conversationId);
   const connection = !online ? 'offline' : stream === 'reconnecting' ? 'reconnecting' : 'online';
   return (
-    <div className="-mx-4 -my-6 flex min-w-0 flex-1 flex-col sm:-mx-6 lg:-mx-8">
+    <div className="-mx-4 -my-6 flex h-[calc(100dvh-4rem)] min-w-0 flex-col sm:-mx-6 lg:-mx-8">
       <ConnectionBanner
         state={connection}
         message={
@@ -962,7 +962,7 @@ export function InboxPage() {
         }
         data-testid="inbox-connection"
       />
-      <div className="flex min-w-0 flex-1 flex-col lg:h-[calc(100dvh-4rem)] lg:flex-row lg:overflow-hidden">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
         <QueuePane open={open} selectedId={params.conversationId} />
         <div className={cn('min-w-0 flex-1', open ? 'flex' : 'hidden lg:flex')}>
           <Outlet />
