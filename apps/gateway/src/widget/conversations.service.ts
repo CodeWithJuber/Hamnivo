@@ -25,6 +25,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import canonicalize from 'canonicalize';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 import type { z } from 'zod';
+import { HandoffPackets } from '../actions/handoff.service.js';
 import { JournalService } from '../authority/journal.service.js';
 import {
   authorityUnavailable,
@@ -49,7 +50,7 @@ import { syncSla } from '../inbox/sla.js';
 import { recordStatusIn } from '../inbox/status.service.js';
 import { enqueueOutbox } from '../outbox/outbox.js';
 import { AgentsService } from '../runtime/agents.service.js';
-import { HANDOFF_NOTES } from '../runtime/handoff-notes.js';
+import { HANDOFF_NOTES, handoffToldNote } from '../runtime/handoff-notes.js';
 import { RunSignals } from '../runtime/run-signals.js';
 import { APP_DB, CLOCK, type Clock, CONFIG } from '../tokens.js';
 import { parseAppearance } from './appearance.js';
@@ -98,6 +99,7 @@ export class WidgetConversationsService {
     private readonly availability: AvailabilityService,
     private readonly runSignals: RunSignals,
     private readonly inboxSignals: InboxSignals,
+    private readonly handoffs: HandoffPackets,
   ) {}
 
   /**
@@ -699,7 +701,18 @@ export class WidgetConversationsService {
         staffOnline,
       );
       if (control.ownerMode !== 'AI_ACTIVE' && control.ownerMode !== 'PAUSED') return [];
-      const note = input.note?.trim();
+      const runId = await this.latestRunId(tx, conversationId, control.ownershipEpoch);
+      // The same packet the AI's own hand-offs make (G10): staff see what the AI did, what is
+      // pending and what the customer was told, without asking the customer again.
+      const packet = await this.handoffs.build(tx, {
+        control,
+        runId,
+        reason: 'customer_request',
+        reasonText: `${HANDOFF_NOTES.customer_request} ${handoffToldNote(outcome.message)}`,
+        request: input.note?.trim() || null,
+        // From a request header: only a plain language tag goes into a note for staff.
+        replyLanguage: locale && /^[a-z]{2,3}$/i.test(locale) ? locale.toLowerCase() : null,
+      });
       const result = await this.ownership.transition(
         tx,
         claims.tenantId,
@@ -709,9 +722,21 @@ export class WidgetConversationsService {
           origin: 'hamnivo',
           reason: 'customer_request',
           actor: { type: 'customer', id: toPublicId('customer', claims.principalId) },
-          handoffNote: `Handoff: the customer asked for a person.${note ? ` Their note: “${note}”` : ''}`,
+          handoffNote: this.handoffs.note(packet),
         },
       );
+      if (result.changed) {
+        await this.handoffs.record(
+          tx,
+          {
+            tenantId: claims.tenantId,
+            conversationId,
+            epoch: result.control.ownershipEpoch,
+            runId,
+          },
+          packet,
+        );
+      }
       const requested = await this.journal.append(tx, claims.tenantId, conversationId, [
         {
           lane: 'customer',
@@ -723,6 +748,27 @@ export class WidgetConversationsService {
     });
     await this.journal.notify(claims.tenantId, conversationId, entries);
     return { handoffId, ...outcome };
+  }
+
+  /** The latest AI run of the owner's current epoch, whose steps say what the AI already tried. */
+  private async latestRunId(
+    tx: TenantTx,
+    conversationId: string,
+    epoch: number,
+  ): Promise<string | null> {
+    const [run] = await tx
+      .select({ id: schema.runs.id })
+      .from(schema.runs)
+      .where(
+        and(
+          eq(schema.runs.conversationId, conversationId),
+          eq(schema.runs.kind, 'reply'),
+          eq(schema.runs.epoch, epoch),
+        ),
+      )
+      .orderBy(desc(schema.runs.startedAt))
+      .limit(1);
+    return run?.id ?? null;
   }
 
   /**

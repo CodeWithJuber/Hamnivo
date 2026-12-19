@@ -208,6 +208,10 @@ describe('honest availability (W11)', () => {
       followUp: { channel: 'this_chat', expectedBy: tomorrow() },
     });
     expect(handoff.body.message).toMatch(/^Our team is away right now and answers again /);
+    // Staff read the promise the customer was given, so a follow-up keeps it (R12).
+    await slice.drain();
+    const note = (await authorityMessages(started.body.id)).find((m) => m.private);
+    expect(note?.text).toContain(`Shown to the customer: “${handoff.body.message}”`);
   });
 
   it('reports people as available during hours, and nothing when no hours are set', async () => {
