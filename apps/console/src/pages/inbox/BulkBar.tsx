@@ -106,7 +106,7 @@ export function BulkBar({
   return (
     <section
       aria-labelledby="bulk-title"
-      className="flex flex-col gap-2 border-b border-border bg-surface-muted p-3"
+      className="flex shrink-0 flex-col gap-2 border-b border-border bg-surface-muted p-3"
       data-testid="bulk-bar"
     >
       <div className="flex flex-wrap items-center gap-2">

@@ -384,6 +384,7 @@ test('HNV-08-03 HNV-08-04 · filters that match nothing, then a checked bulk cha
   // X selects the row that has focus; a click on the box works too.
   await page.getByTestId('inbox-row').first().focus();
   await page.keyboard.press('x');
+  await page.getByTestId('row-select').nth(1).scrollIntoViewIfNeeded();
   await page.getByTestId('row-select').nth(1).click();
   const bar = page.getByTestId('bulk-bar');
   await expect(bar).toContainText('Selected: 2');

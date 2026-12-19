@@ -725,7 +725,7 @@ function QueuePane({ open, selectedId }: { open: boolean; selectedId: string | u
       )}
       data-testid="inbox-queue"
     >
-      <div className="flex flex-col gap-3 border-b border-border p-4">
+      <div className="flex max-h-[55%] shrink-0 flex-col gap-3 overflow-y-auto border-b border-border p-4">
         <div className="flex items-center justify-between gap-2">
           <h1
             id={open ? 'inbox-heading' : 'page-title'}
