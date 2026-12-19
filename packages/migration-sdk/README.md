@@ -37,14 +37,15 @@ import would do. The gateway's worker does the writing (`apps/gateway/src/migrat
 
 | Source | Upload | Known limits |
 |---|---|---|
-| tawk.to | The ZIP or JSON files of "Export chats" | 50 chats per export; file links only; no notes; typed-in emails. The REST API needs tawk.to's approval and is not used. |
+| tawk.to | The ZIP or JSON files of "Export chats" | tawk.to says "up to 50 messages at a time from the Inbox" (help.tawk.to, Exporting messages, read 2026-12-19; it does not say whether that counts chats); file links only; no notes; typed-in emails. The REST API needs tawk.to's approval (key request form) and is not used. |
 | Zendesk | The ZIP of the full JSON export, with the users export added | Comments of tickets over 1 MB are left out (those tickets are listed as cut short); without the users export, authors other than the requester are known only from assignments and notes. |
 | Intercom | JSON or NDJSON of conversations as its API returns them | Intercom has no export file with message text; its API gives the latest 500 parts of a conversation. HTML becomes plain text; events are left out. |
 | Hamnivo | A package in the format above | Files listed only as links are not imported. |
 | Chatwoot | Read by the gateway with an access token | A set number of conversations per import, oldest first; activity messages are left out. |
 
 The adapters were written from each vendor's documentation and tested with fixtures in that shape
-(`test/fixtures/`, made-up people). They have not yet been checked against real exports.
+(`test/fixtures/`, made-up people). They have not yet been checked against real exports. tawk.to's help pages list no field names for the export (the example is an image), so the tawk.to
+adapter follows its chat-transcript webhook payload; a real export is the one thing it still needs.
 
 ## Test
 
