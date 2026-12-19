@@ -437,4 +437,165 @@ describe('WHMCS native runtime', () => {
     ).toHaveLength(1);
     expect(tx.update).not.toHaveBeenCalled();
   });
+  // --- Synthetic verification pack (HostLelo adoption gate) ---
+  // All data below is invented: client 42 / user 5 / billing.example.com.
+  // No real WHMCS, credentials, or customer data. callWhmcs is mocked.
+  it('dispatches a staff-approved cancellation only for an owned service, with exact fields', async () => {
+    setup('cancellation.request');
+    vi.clearAllMocks();
+    vi.mocked(callWhmcs).mockImplementation(async (input) => {
+      if (input.action === 'GetUserPermissions')
+        return { result: 'success', permissions: ['manageproducts'] };
+      if (input.action === 'GetClientsProducts')
+        return {
+          result: 'success',
+          products: { product: [{ id: 8, clientid: 42, pid: 3, status: 'Active' }] },
+        };
+      if (input.action === 'AddCancelRequest') return { result: 'success', id: 31 };
+      throw new Error('Unexpected API');
+    });
+    const result = await runtime.execute(
+      tool,
+      { serviceId: 8, type: 'End of Billing Period', reason: 'Synthetic test' },
+      scope,
+      { idempotencyKey: 'cancel-op', signal: new AbortController().signal },
+    );
+    expect(result).toMatchObject({ status: 'succeeded', reference: '31' });
+    expect(callWhmcs).toHaveBeenCalledWith(
+      expect.objectContaining({
+        action: 'AddCancelRequest',
+        fields: { serviceid: 8, type: 'End of Billing Period', reason: 'Synthetic test' },
+      }),
+    );
+    expect(tx.insert).toHaveBeenCalledWith(schema.connectorDispatches);
+  });
+  it('refuses cancellation for a foreign service or an invalid type before any dispatch', async () => {
+    setup('cancellation.request');
+    vi.clearAllMocks();
+    vi.mocked(callWhmcs)
+      .mockResolvedValueOnce({ result: 'success', permissions: ['manageproducts'] })
+      .mockResolvedValueOnce({
+        result: 'success',
+        products: { product: [{ id: 8, clientid: 43, status: 'Active' }] },
+      });
+    expect(
+      await runtime.prepare(tx, tool, { serviceId: 8, type: 'Immediate' }, scope),
+    ).toMatchObject({ ok: false });
+    vi.mocked(callWhmcs)
+      .mockResolvedValueOnce({ result: 'success', permissions: ['manageproducts'] })
+      .mockResolvedValueOnce({
+        result: 'success',
+        products: { product: [{ id: 8, clientid: 42, status: 'Active' }] },
+      });
+    expect(
+      await runtime.prepare(tx, tool, { serviceId: 8, type: 'Right now' }, scope),
+    ).toMatchObject({ ok: false });
+    expect(callWhmcs).not.toHaveBeenCalledWith(
+      expect.objectContaining({ action: 'AddCancelRequest' }),
+    );
+    expect(tx.insert).not.toHaveBeenCalled();
+  });
+  it('returns a sign-in payment URL only for an owned invoice and calls no mutation API', async () => {
+    setup('invoice.payment_url');
+    vi.clearAllMocks();
+    vi.mocked(callWhmcs)
+      .mockResolvedValueOnce({ result: 'success', permissions: ['invoices'] })
+      .mockResolvedValueOnce({ result: 'success', userid: 42, invoiceid: 7, status: 'Unpaid' });
+    const result = await runtime.execute(tool, { invoiceId: 7 }, scope, {
+      idempotencyKey: 'pay-url-op',
+      signal: new AbortController().signal,
+    });
+    expect(result).toMatchObject({
+      status: 'succeeded',
+      output: {
+        invoiceId: 7,
+        url: 'https://billing.example.com/viewinvoice.php?id=7',
+        requiresWhmcsSignIn: true,
+      },
+    });
+    expect(vi.mocked(callWhmcs).mock.calls.map(([input]) => input.action)).toEqual([
+      'GetUserPermissions',
+      'GetInvoice',
+    ]);
+    vi.mocked(callWhmcs)
+      .mockResolvedValueOnce({ result: 'success', permissions: ['invoices'] })
+      .mockResolvedValueOnce({ result: 'success', userid: 43, invoiceid: 7 });
+    expect(await runtime.prepare(tx, tool, { invoiceId: 7 }, scope)).toMatchObject({
+      ok: false,
+    });
+  });
+  it.each([
+    [
+      'services.read',
+      'products',
+      'GetClientsProducts',
+      { products: { product: [{ id: 8, clientid: 42, name: 'Synthetic VPS', password: 'x' }] } },
+      'Synthetic VPS',
+    ],
+    [
+      'domains.read',
+      'domains',
+      'GetClientsDomains',
+      {
+        domains: {
+          domain: [{ id: 3, userid: 42, domainname: 'synthetic.example', eppcode: 'x' }],
+        },
+      },
+      'synthetic.example',
+    ],
+    [
+      'tickets.read',
+      'tickets',
+      'GetTickets',
+      { tickets: { ticket: [{ id: 4, userid: 42, subject: 'Synthetic help', notes: 'x' }] } },
+      'Synthetic help',
+    ],
+  ] as const)(
+    'reads %s for the verified client only and strips non-public fields',
+    async (capability, permission, action, payload, marker) => {
+      setup(capability);
+      vi.clearAllMocks();
+      vi.mocked(callWhmcs).mockImplementation(async (input) => {
+        if (input.action === 'GetUserPermissions')
+          return { result: 'success', permissions: [permission] };
+        if (input.action === action) return { result: 'success', ...payload };
+        throw new Error('Unexpected API');
+      });
+      const result = await runtime.execute(tool, {}, scope, {
+        idempotencyKey: `${capability}-op`,
+        signal: new AbortController().signal,
+      });
+      expect(result).toMatchObject({ status: 'succeeded', output: { limit: 25 } });
+      expect(JSON.stringify(result)).toContain(marker);
+      expect(JSON.stringify(result)).not.toContain('"x"');
+      expect(callWhmcs).toHaveBeenCalledWith(
+        expect.objectContaining({ action, fields: { clientid: 42, limitnum: 25 } }),
+      );
+    },
+  );
+  it('fails closed when the connection host is outside the tool egress allowlist', async () => {
+    setup('invoices.read');
+    tool.egressHosts = ['other.example.com'];
+    vi.clearAllMocks();
+    expect(await runtime.prepare(tx, tool, {}, scope)).toMatchObject({ ok: false });
+    expect(callWhmcs).not.toHaveBeenCalled();
+  });
+  it.each(['autopilot write', 'missing customer step-up'])(
+    'fails closed for a weakened write policy: %s',
+    async (condition) => {
+      setup('tickets.create');
+      if (condition === 'autopilot write') tool.autopilot = true;
+      if (condition === 'missing customer step-up') tool.customerStepUp = false;
+      vi.clearAllMocks();
+      expect(
+        await runtime.prepare(
+          tx,
+          tool,
+          { departmentId: 1, subject: 'Help', message: 'Help' },
+          scope,
+        ),
+      ).toMatchObject({ ok: false });
+      expect(callWhmcs).not.toHaveBeenCalled();
+    },
+  );
 });
