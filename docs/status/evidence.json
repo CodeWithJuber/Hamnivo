@@ -383,9 +383,11 @@
       "apps/gateway/src/widget/conversations.service.ts",
       "apps/gateway/src/widget/copy.ts",
       "apps/gateway/test/conversation-flow.int.test.ts",
-      "apps/gateway/test/slice.int.test.ts"
+      "apps/gateway/test/slice.int.test.ts",
+      "apps/gateway/src/runtime/handoff-notes.ts",
+      "apps/gateway/test/handoff-notes.test.ts"
     ],
-    "note": "'Talk to a person' always moves the conversation to a durable waiting state with a private handoff note, and answers honestly: queued during business hours, offline with the return time outside them (tested); follow-up channels pending."
+    "note": "'Talk to a person' always moves the conversation to a durable waiting state with a private handoff note, and answers honestly: queued during business hours, offline with the return time outside them (tested). The private note also quotes the message the customer was shown, in the brand's own words, so a follow-up keeps the promise made and no other (unit- and integration-tested). Follow-up by email, with the customer's consent, is pending."
   },
   "G02": {
     "status": "in-progress",
@@ -449,10 +451,11 @@
     "status": "in-progress",
     "evidence": [
       "apps/gateway/src/widget/conversations.service.ts",
+      "apps/gateway/src/actions/handoff.service.ts",
       "apps/gateway/test/slice.int.test.ts",
       "apps/widget/src/components/Chat.tsx"
     ],
-    "note": "'Talk to a person' in the widget creates a durable waiting state and a private handoff note for staff, so the customer does not repeat themselves (tested); context summary by AI pending."
+    "note": "'Talk to a person' in the widget creates a durable waiting state and a private handoff note for staff, so the customer does not repeat themselves (tested). The note is the same handoff packet the AI's own hand-offs make (G10), built from Hamnivo's records only: why, the customer's own note if they wrote one (shortened to 300 characters), what the AI did in its latest run of the current owner, pending actions and approvals, customer facts with their sources and the browser's language; it is stored once per hand-off even when the customer asks twice (integration-tested). No AI-written summary of the conversation is made: staff read the conversation itself in the inbox."
   },
   "W13": {
     "status": "in-progress",

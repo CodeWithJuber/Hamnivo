@@ -403,6 +403,43 @@ describe('the vertical slice: widget → Chatwoot → webhook → journal → st
     const history = await visitor.call('GET', `/v1/widget/conversations/${id}/messages?limit=10`);
     expect(JSON.stringify(history.body)).not.toContain('refund please');
   });
+
+  it('gives staff the handoff packet for "talk to a person", stored once even when asked twice (W10, R12)', async () => {
+    const started = await visitor.call('POST', '/v1/widget/conversations', {
+      clientMessageId: randomUUID(),
+      firstMessage: 'Where is my parcel?',
+    });
+    const id = started.body.id as string;
+    await slice.drain();
+    const request = { clientRequestId: randomUUID(), note: 'still no parcel' };
+    const first = await visitor.call('POST', `/v1/widget/conversations/${id}/handoff`, request);
+    const again = await visitor.call('POST', `/v1/widget/conversations/${id}/handoff`, request);
+    expect([first.status, again.status]).toEqual([200, 200]);
+    expect(again.body.handoffId).toBe(first.body.handoffId);
+    await slice.drain();
+
+    const packets = await withTenant(slice.app, { tenantId: alpha.tenantId }, (tx) =>
+      tx
+        .select()
+        .from(schema.handoffPackets)
+        .where(eq(schema.handoffPackets.conversationId, fromPublicId('conversation', id))),
+    );
+    expect(packets).toHaveLength(1);
+    expect(packets[0]).toMatchObject({
+      reason: 'customer_request',
+      packet: {
+        request: 'still no parcel',
+        reasonText: expect.stringContaining(`Shown to the customer: “${first.body.message}”`),
+      },
+    });
+    const { messages } = await authorityState(alpha.tenantId, alpha.connection.id, id);
+    const notes = messages.filter((m) => m.private && m.text?.startsWith('Handoff:'));
+    expect(notes).toHaveLength(1);
+    expect(notes[0]?.text).toContain('still no parcel');
+    expect(notes[0]?.text).toContain(first.body.message);
+    // The packet rests on the AI's own latest run, whose steps (when it took any) it lists.
+    expect(packets[0]?.runId).not.toBeNull();
+  });
 });
 
 describe('fencing when ownership changes while the AI is still writing', () => {

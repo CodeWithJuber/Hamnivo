@@ -32,6 +32,14 @@ export const HANDOFF_NOTES: Record<AiHandoffReason, string> = {
 };
 
 /**
+ * What the customer was shown when they asked for a person (W10, R12), quoted as they read it, so
+ * staff who follow up keep the promise made, and none the brand's own words did not make.
+ */
+export function handoffToldNote(shown: string): string {
+  return `Shown to the customer: “${shown}”`;
+}
+
+/**
  * Notes for hand-offs a live check decided (staff lane). The conversation's ownership reason stays
  * one of the reasons above; the note says which check and why.
  */
