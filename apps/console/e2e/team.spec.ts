@@ -52,6 +52,12 @@ test('HNV-22-01 HNV-22-02 · an invitation is sent from Studio and accepted from
   await joiner.goto(new URL(link).pathname + new URL(link).search);
   await joiner.getByTestId('accept-invitation').click();
   await expect(joiner).toHaveURL(/\/overview/);
+
+  // #20: opening the same link again shows the expired state and cannot be accepted again.
+  await joiner.goto(new URL(link).pathname + new URL(link).search);
+  await joiner.getByTestId('accept-invitation').click();
+  await expect(joiner.getByTestId('invitation-invalid')).toContainText('expired');
+  await expect(joiner.getByTestId('accept-invitation')).toBeHidden();
   await context.close();
 
   await page.reload();
