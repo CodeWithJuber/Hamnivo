@@ -967,6 +967,39 @@ describe('reviewing appearance before publication', () => {
     expect(live.config.copy.en.launcherLabel).toBe('Ask our team');
   });
 
+  it('gives the loader’s launcher the published colours only, never a draft (W01)', async () => {
+    const path = `/v1/admin/brands/${shop.brand.id}/appearance`;
+    const launcher = async () => {
+      const got = await fetch(
+        `${slice.baseUrl}/v1/widget/launcher?widgetId=${shop.brand.widgetId}`,
+        { headers: { origin: shop.hostOrigin } },
+      );
+      expect(got.status).toBe(200);
+      return (await got.json()) as {
+        version: number;
+        launcher: { accent: string; onAccent: string };
+      };
+    };
+    const initial = await shop.owner.get(path);
+    const before = await launcher();
+    expect(before.launcher.accent).toBe(initial.body.appearance.primaryColor.toUpperCase());
+
+    const drafted = await shop.owner.put(`${path}/draft`, {
+      appearance: { ...initial.body.appearance, primaryColor: '#0b5d3b' },
+      expectedRevision: initial.body.draftRevision,
+    });
+    expect(drafted.status, JSON.stringify(drafted.body)).toBe(200);
+    expect(await launcher()).toEqual(before);
+
+    const published = await shop.owner.post(`${path}/publish`, {
+      expectedRevision: drafted.body.draftRevision,
+    });
+    expect(published.status, JSON.stringify(published.body)).toBe(200);
+    const after = await launcher();
+    expect(after.version).toBe(before.version + 1);
+    expect(after.launcher).toMatchObject({ accent: '#0B5D3B', onAccent: '#FFFFFF' });
+  });
+
   it('persists use case independently from readiness steps', async () => {
     const saved = await shop.owner.put('/v1/admin/onboarding', { useCase: 'billing' });
     expect(saved.status).toBe(200);
