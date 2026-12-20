@@ -26,6 +26,8 @@ import { isClutter, isObject, isoTime, type Json, jsonError, numberOf, text } fr
  * notes and no verified identity; visitor emails are what people typed in the pre-chat form.
  */
 
+// tawk.to's own wording is "up to 50 messages at a time"; we read it as 50 chats and warn at 50,
+// since a real export is not available to say which (M03).
 export const TAWK_EXPORT_CAP = 50;
 
 export const tawkDescriptor: SourceDescriptor = {
