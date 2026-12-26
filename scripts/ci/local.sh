@@ -380,6 +380,7 @@ if ((basics == 1)); then
   fi
   step "Workflows are safe for a public repository" bash scripts/ci/public-repo-guard.sh
   step "CI picks the suites a change needs" node --test scripts/ci/plan.test.mjs
+  step "Release notes draft" node --test scripts/release/notes.test.mjs
   step "Deploy scripts: doctor and HTTPS rules (stand-ins; in Linux)" deploy_scripts
   step "Feature status matrix is current" pnpm exec tsx scripts/feature-status/generate.ts --check
   step "Licence inventory is current and reviewed" pnpm exec tsx scripts/licenses/inventory.ts --check
